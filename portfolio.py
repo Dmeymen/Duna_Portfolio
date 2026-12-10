@@ -668,31 +668,31 @@ with projects_tab:
             "link": "https://github.com/Dmeymen/Nude_Eye_Project"
         },
         {
-            "title": "Databases creation - Olympics Database",
-            "description": "Design and implementation of a relational database for storing and managing Olympic Games data.",
+            "title": "Retrieval-Augmented Generation - LSDatasheet Chat",
+            "description": "A local, multilingual PDF question-answering application that retrieves relevant passages from technical documents and generates answers with page-specific source references.",
             "details": '''
-               <p><span class="accent-highlight" style='font-weight:700; color: #771F02;'>Core Technologies:</span> MySQL, Entity Model, Relational Model, Data cleaning, Database design, Query design.</p>
+               <p><span class="accent-highlight" style='font-weight:700; color: #771F02;'>Core Technologies:</span> Python, Streamlit, Ollama, ChromaDB, PyPDF, PyMuPDF, Tesseract OCR, bge-m3 embeddings, BM25, Sentence Transformers.</p>
 
-               <p>The Olympics Database is a relational database designed to store and manage data for the Olympic Games. It includes tables for athletes, events, countries, and results, with relationships defined to ensure data integrity and facilitate complex queries.</p>
+               <p>LSDatasheet Chat is a locally run application for asking questions about uploaded PDF datasheets and technical documents. It extracts and cleans page text, uses OCR when scanned pages do not contain enough selectable text, and splits the content into overlapping, sentence-aware chunks. ChromaDB stores the searchable vector index, while Ollama runs the embedding and language models locally.</p>
 
-               <p>The project is designed in three main stages, with each stage building upon the previous one to deliver a comprehensive solution with proper database design meant for scalability.</p>
+               <p>Users can chat about indexed documents in English, Spanish, or Catalan, review PDF and page references alongside answers, and request a document summary in their selected language. The interface supports multiple conversation sessions, configurable answer styles and generation parameters, plus optional hybrid retrieval and cross-encoder re-ranking.</p>
 
                <p><span class="accent-highlight" style='font-weight:700; color: #771F02;'>Key Implementation Phases:</span></p>
                <ul class="fancy-list">
-                   <li>Stage 1: Define relationships, applying encapsulation and abstraction, create the models of the data (both entity and relational models).</li>
-                   <li>Stage 2: Write the SQL scripts to create the database schema and populate it with initial data.</li>
-                   <li>Stage 3: Implement the application logic to interact with the database, including queries, verifications and triggers.</li>
+                   <li>PDF processing: Extract and clean text from document pages, use OCR as a fallback for scanned pages, and create overlapping chunks that respect sentence boundaries.</li>
+                   <li>Indexing and retrieval: Generate embeddings with the local bge-m3 model, persist document vectors in ChromaDB, and optionally combine semantic search with BM25 or re-rank candidate passages.</li>
+                   <li>Chat and evaluation: Generate locally hosted model responses grounded in retrieved passages, present document and page citations, and provide benchmark data and reports for evaluating retrieval and answer quality.</li>
                </ul>
 
                <p><span class="accent-highlight" style='font-weight:700; color: #771F02;'>Core Technical Highlights &amp; Engineering Challenges:</span></p>
                <ul class="fancy-list">
-                    <li>Data cleaning for Oracle use: Managing data inconsistencies and ensuring data quality for Oracle database compatibility, this way allowing the platform to handle the data without setbacks; separating messy data from the main entities into their designated attributes for proper handling.</li>
-                    <li>Proper insertion of data: Creating a script to properly insert the data, being mindful of table relationships and keys, as well as the creation of joint tables to support the relationships designated in the previous stage. Moreover, the generation of additional attributes such as IDs for easier tracking on later stages was also key for the overall correctness of the project.</li>
-                    <li>Creation of queries and triggers: Developing efficient SQL queries and implementing database triggers to automate certain operations and maintain data integrity as requested. Additionally, each query adn trigger was paired with their verification so as to ensure their functionality.</li>
+                    <li>Handling different PDF formats: Combines selectable-text extraction with OCR fallback for scanned pages, then prepares cleaned, page-aware chunks for indexing.</li>
+                    <li>Grounded answers and traceability: Retrieves relevant document passages for generation and includes the source PDF name and page number so users can verify answers against the original material.</li>
+                    <li>Flexible local retrieval: Keeps document embeddings and language generation on local tools, with optional BM25 hybrid search and cross-encoder re-ranking to compare retrieval configurations.</li>
                </ul>
             ''',
-            "tags": ["MySQL", "Data Cleaning", "Data Analysis"],
-            "link": "#"
+            "tags": ["Python", "Streamlit", "RAG", "Ollama", "ChromaDB"],
+            "link": "https://github.com/Dmeymen/datasheet-rag-chat"
         },
         {
             "title": "Machine Learning - UraniaEr@vna - Galaxy Morphology Classification System",
