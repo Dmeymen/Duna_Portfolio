@@ -1,7 +1,5 @@
 ﻿import streamlit as st
-import datetime as date
 import base64
-import json
 import textwrap
 from pathlib import Path
 
@@ -57,6 +55,10 @@ st.markdown("""
         background-color: var(--color-background);
     }
 
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 1rem !important;
+    }
+
     .navbar {
         background: linear-gradient(90deg, var(--color-background) 0%, var(--color-primary) 100%);
         padding: 1rem 1rem;
@@ -91,7 +93,8 @@ st.markdown("""
         justify-content: center;
         gap: 1.5rem;
         column-gap: 10rem;
-        margin-top: 1.5rem;
+        margin-top: 2.3rem;
+        margin-bottom: 1.5rem;
         flex-wrap: wrap;
     }
 
@@ -169,16 +172,18 @@ st.markdown("""
         cursor: pointer !important;
     }
 
-    [data-testid="stTabs"] [data-baseweb="tab-list"] {
+    [data-testid="stTabs"] [role="tablist"] {
         gap: 0.35rem;
         border-bottom: 1px solid var(--color-primary-45);
     }
 
-    [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
-        background-color: transparent !important;
+    [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+    [data-testid="stTabs"] [data-baseweb="tab-border"],
+    [data-testid="stTabs"] .react-aria-SelectionIndicator {
+        display: none !important;
     }
 
-    [data-testid="stTabs"] button[role="tab"] {
+    [data-testid="stTabs"] [role="tab"] {
         background: transparent;
         color: var(--color-text);
         border: 1px solid var(--color-primary-70);
@@ -189,15 +194,14 @@ st.markdown("""
         transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
-    [data-testid="stTabs"] button[role="tab"]:hover {
+    [data-testid="stTabs"] [role="tab"]:hover {
         background: var(--color-primary-12);
         box-shadow: 0 0 0 1px var(--color-primary-30);
         transform: translateY(-1px);
     }
 
-    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
         background: var(--color-primary);
-        color: var(--color-text);
         box-shadow: 0 0 0 1px var(--color-text-14);
     }
 
@@ -374,8 +378,8 @@ st.markdown("""
     /* Icon grid for languages & tools */
     .icon-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.2rem;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2.2rem;
         margin: 1.5rem 0 2.5rem 0;
     }
 
@@ -454,19 +458,22 @@ st.markdown("""
     [data-testid="stMarkdownContainer"] h3,
     [data-testid="stMarkdownContainer"] h4 {
         color: var(--color-text) !important;
-        text-shadow: 0 0 4px var(--color-primary-45), 0 0 1px var(--color-primary-60);
     }
 
     [data-testid="stMarkdownContainer"] h2,
-    [data-testid="stMarkdownContainer"] h3,
-    [data-testid="stMarkdownContainer"] summary {
-        text-shadow: 0 0 8px var(--color-primary-70), 0 0 2px var(--color-primary-90);
+    [data-testid="stMarkdownContainer"] h3 {
+        text-shadow: 0 0 6px var(--color-primary-30);
     }
 
-       with a subtle matching glow */
+    /* Highlighted words */
     [data-testid="stMarkdownContainer"] span.accent-highlight {
         color: var(--color-primary) !important;
-        text-shadow: 0 0 6px var(--color-primary-50);
+    }
+
+    /* Light text on the selected tab */
+    [data-testid="stTabs"] [role="tab"][aria-selected="true"] [data-testid="stMarkdownContainer"],
+    [data-testid="stTabs"] [role="tab"][aria-selected="true"] [data-testid="stMarkdownContainer"] p {
+        color: var(--color-background) !important;
     }
 
     [data-testid="stAlert"] {
@@ -490,7 +497,6 @@ st.markdown("""
     [data-testid="stAlert"] span,
     [data-testid="stAlert"] div {
         color: var(--color-text) !important;
-        text-shadow: 0 0 6px var(--color-primary-55), 0 0 2px var(--color-primary-70);
     }
 </style>
 """, unsafe_allow_html=True)
@@ -543,7 +549,7 @@ def render_social_icons() -> None:
         ("assets/github-logo.svg", "https://github.com/Dmeymen"),
         ("assets/linkedin-logo.svg", "https://www.linkedin.com/in/dunameyamendoza"),
         ("assets/x-logo.svg", "https://x.com/Cynmeya_27"),
-        ("assets/gmail-logo.svg", "mailto:dmeyamendoza@gmail.com"),
+        ("assets/gmail-logo.svg", "mailto:dmeyamendoza@gmail.com"),   
     ]
 
     html = '<div class="social-links">'
@@ -561,11 +567,11 @@ def render_social_icons() -> None:
 # Social Media Links at the top of the page
 render_social_icons()
 
-about_tab, projects_tab = st.tabs(["About / Skills", "Projects"])
+about_tab, projects_tab, certs_tab = st.tabs(["About / Skills", "Projects", "Certificates"])
 
 with about_tab:
     # About section
-    st.markdown('<h2 class="section-title">Hi, I\'m <span class="accent-highlight" style="font-weight:700; color: var(--color-primary);">Duna</span></h2>', unsafe_allow_html=True)
+    st.markdown('<h2 class="section-title">Hi, I\'m <span class="accent-highlight" style="font-weight:700; color: var(--color-primary);">Duna!</span></h2>', unsafe_allow_html=True)
     col1, col2 = st.columns([1.5, 1])
 
     with col1:
@@ -591,6 +597,12 @@ with about_tab:
             ),
             unsafe_allow_html=True
         )
+        st.info(
+            "Additional information:\n\n"
+            "🐸 **Location**: Barcelona, Spain\n\n"
+            "🥝 **Education**: Bachelor's degree in AI & Data Science engineering at LaSalle Campus University Ramon Llull\n\n"
+            "🪴 **Interest**: Sketching, Travelling, Graphic Design, Space"
+        )
 
     pdf_path = Path("assets/CV_Duna.pdf")
     if pdf_path.exists():
@@ -605,33 +617,53 @@ with about_tab:
 
     with col2:
         render_profile_photo()
-        st.info(
-            "Additional information:\n\n"
-            "🍪 **Location**: Barcelona, Spain\n\n"
-            "🍰 **Education**: Bachelor's degree in AI & Data Science engineering at LaSalle Campus University Ramon Llull\n\n"
-            "🧋 **Interest**: Sketching, Travelling, Graphic Design, Space"
+        rain_path = Path("assets/duna-trees.gif")
+        rain_b64 = base64.b64encode(rain_path.read_bytes()).decode("ascii")
+        st.markdown(
+            f'<div style="display:flex; justify-content:center;">'
+            f'<img src="data:image/gif;base64,{rain_b64}" alt="Animated rain" '
+            'style="width:100%; max-width:220px; height:auto; image-rendering:pixelated;">'
+            '</div>',
+            unsafe_allow_html=True,
         )
 
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
 
     # Skills Section
     st.markdown('<h2 class="section-title">Professional <span class="accent-highlight" style="font-weight:700; color: var(--color-primary);">Skills</span></h2>', unsafe_allow_html=True)
-    render_icon_grid([
-        ("assets/c.svg", "C"),
-        ("assets/java.svg", "Java"),
-        ("assets/mysql-icon.svg", "MySQL"),
-        ("assets/python.svg", "Python"),
-    ])
+    icon_col, frog_col = st.columns([3, 1])
+    with icon_col:
+        render_icon_grid([
+            ("assets/c.svg", "C"),
+            ("assets/java.svg", "Java"),
+            ("assets/mysql-icon.svg", "MySQL"),
+            ("assets/python.svg", "Python"),
+            ("assets/tensorflow.svg", "TensorFlow"),
+            ("assets/pandas.svg", "Pandas"),
+            ("assets/docker.svg", "Docker"),
+        ])
+    with frog_col:
+        frog_path = Path("assets/frog-transparent-cropped.gif")
+        frog_b64 = base64.b64encode(frog_path.read_bytes()).decode("ascii")
+        st.markdown(
+            f'<div style="display:flex; justify-content:center;">'
+            f'<img src="data:image/gif;base64,{frog_b64}" alt="Animated frog" '
+            'style="width:50%; max-width:200px; height:auto; image-rendering:pixelated;">'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
     st.markdown('<h2 class="section-title"><span class="accent-highlight" style="font-weight:700; color: var(--color-primary);">Tools</span> I Use</h2>', unsafe_allow_html=True)
+    
     render_icon_grid([
         ("assets/intellij-idea.svg", "IntelliJ IDEA"),
         ("assets/clion.svg", "CLion"),
         ("assets/datagrip.svg", "DataGrip"),
-        ("assets/webstorm.svg", "WebStorm"),
         ("assets/pycharm.svg", "PyCharm"),
         ("assets/visual-studio-code.svg", "VS Code"),
+        ("assets/Zed.svg", "Zed"),
     ])
+    
 
 with projects_tab:
     # Project Section
@@ -639,28 +671,15 @@ with projects_tab:
 
     projects = [
         {
-            "title": "Creation of OS system - The Cytadel",
-            "description": "A decentralized distributed application where independent nodes communicate, route data, and manage diplomacy and trade through concurrent processes without relying on a central server.",
+            "title": "Operating Systems - The Cytadel",
+            "description": "A distributed application in C where independent nodes communicate, trade and negotiate without a central server. Each node routes messages and files to others over multiple hops.",
             "details": '''
-                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> C, POSIX Threads (pthreads), Sockets (TCP/IP), Binary I/O, IPC (Inter-Process Communication), Makefile, MD5 Verification.</p>
-
-                <p>The Citadel System is a decentralized, multi-process distributed application designed to establish a network of communication, diplomacy, and trade between independent nodes (representing "Great Houses" or Realms). Operating without a centralized server, each independent node acts as a router capable of handling multihops, dynamically routing files and control data across a network topology based on localized configuration files.</p>
-
-                <p>The primary architecture centers on a Maester (the main node process) and a pool of concurrent, decoupled Envoy assistant processes delegated to manage active network I/O operations without stalling system control.</p>
-
-                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Key Implementation Phases:</span></p>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> C, POSIX Threads, TCP/IP Sockets, Binary I/O, IPC, Makefile, MD5 verification.</p>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>What I did:</span></p>
                 <ul class="fancy-list">
-                    <li>Node Control &amp; Interface: Engineered the Maester main process, incorporating custom binary file parsers for inventory management (stock.db) and a modular, non-blocking case-insensitive command terminal utilizing standard system I/O (read/write system calls only).</li>
-                    <li>Dynamic Multi-hop Routing &amp; Networking: Implemented standard network sockets to construct the peer-to-peer network matrix. Built an algorithmic routing subsystem that validates frame checksums and routes communications across neighbor nodes via configured or default paths.</li>
-                    <li>Robust Data &amp; File Transfer Protocol: Built a fragmented custom protocol to handle binary file transmission (for political alliance sigils and trade ledger transactions). Incorporated runtime integrity checking using md5sum process integration and precise byte padding.</li>
-                    <li>Internal Process Concurrency: Scaled the system to delegate dynamic networking pipelines concurrently. Implemented process forking (fork) and robust synchronization metrics to coordinate live communication pipelines between the main node and its array of Envoy subprocesses.</li>
-                </ul>
-
-                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technical Highlights &amp; Engineering Challenges:</span></p>
-                <ul class="fancy-list">
-                    <li>Strict Low-Level Constraints: Developed entirely under strict system requirements prohibiting high-level library functions (such as printf, scanf, or standard wrapper libraries). All user terminal logs and file transfers were executed strictly via low-level read() and write() system calls to emphasize structural core system comprehension.</li>
-                    <li>Concurrency &amp; Coordination: Designed complex, multi-threaded inter-process synchronization structures to decouple asynchronous network wait-times from the responsive user shell interface.</li>
-                    <li>Fault Tolerance &amp; Reliability: Handled graceful structural exits, memory deallocation, and interrupt signals (CTRL+C). Managed communication edge cases including timeout drops, corrupt frame checksum validation, and node disconnect crash mitigations.</li>
+                    <li>Built the Maester main process and its command terminal, using only low-level read() and write() calls (no printf or scanf).</li>
+                    <li>Implemented multi-hop routing and a custom file transfer protocol with checksum and MD5 integrity checks.</li>
+                    <li>Coordinated concurrent Envoy subprocesses and handled timeouts, disconnects, CTRL+C and memory cleanup.</li>
                 </ul>
             ''',
             "tags": ["C", "POSIX Threads", "IPC"],
@@ -668,27 +687,14 @@ with projects_tab:
         },
         {
             "title": "Object-Oriented Programming - Nude Eye Project",
-            "description": "A console-based marketplace to purchase items, designed for object-oriented programming principles, data persistence, and layered architecture, with future extensibility in mind.",
+            "description": "A console-based eyewear marketplace in Java where users register, search products, manage a cart and check out. It follows a layered architecture designed to be extended.",
             "details": '''
-                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> Java, JSON, CSV, UML diagrams, Class diagrams, JavaDoc, File I/O, GRASP principles, layered architecture.</p>
-
-                <p>The Nude Eye Project is a console-based marketplace for buying and selling eyewear, developed in Java as a Minimum Viable Product (MVP) for Phases 1 and 2. It allows users to register, log in, search products by name or supplier, view their profile with purchase history, and manage a shopping cart with checkout. Data persistence is handled via JSON files (products, suppliers, clients) and CSV files (sales history), with all information read from and written to disk on demand.</p>
-
-                <p>Designed with object-oriented principles, the system follows a layered architecture (presentation, business logic, persistence) and applies key GRASP patterns, such as Information Expert, Controller, and Polymorphism, to ensure low coupling and high cohesion. This design also anticipates future extensions, like varying VAT calculations and new customer types, as outlined for Phases 3 and 4. The project is documented with UML class diagrams and JavaDoc, following a phased delivery schedule.</p>
-
-                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Key Implementation Phases:</span></p>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> Java, JSON, CSV, UML class diagrams, JavaDoc, GRASP principles.</p>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>What I did:</span></p>
                 <ul class="fancy-list">
-                    <li>(Design) Create a UML class diagram defining the core domain classes (Product, Supplier, Client, Sale, Cart) and their relationships, applying encapsulation and abstraction.</li>
-                    <li>(Implementation) Write the Java code based on the Phase 1 diagram. Implement console menus, JSON/CSV file I/O, and all MVP functionalities (registration, login, product search, profile, cart, checkout). Include JavaDoc documentation.</li>
-                    <li>(Design) Extend the class diagram to support new requirements: different product types, customer tiers (B2B, online), and flexible pricing/VAT rules. Apply inheritance and polymorphism to handle variations cleanly.</li>
-                    <li>(Implementation) Implement the extended design in Java, integrating the new features into the existing codebase.</li>
-                </ul>
-
-                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technical Highlights &amp; Engineering Challenges:</span></p>
-                <ul class="fancy-list">
-                    <li>Object-oriented design: Full application of encapsulation, abstraction, inheritance, and polymorphism. Classes are designed with single responsibilities and clear boundaries between layers, following a layered architecture that separates Presentation (console menus), Business Logic (services), and Persistence (repositories) — ensuring low coupling and high cohesion.</li>
-                    <li>Data persistence: Dual-format storage — JSON for structured entities (products, suppliers, clients) and CSV for flat sales history. All data is read/written on demand, with no unnecessary in-memory caching. File validation uses startup checks that ensure critical files (products.json, providers.json) exist and are well-formed, with graceful degradation when optional files (clients.json, sales.csv) are missing — they are created on first use.</li>
-                    <li>Scalability for Phases 3 &amp; 4: New product types, customer roles, and pricing rules can be added without rewriting existing code, following the Open/Closed Principle — classes are open for extension (new subclasses) but closed for modification (existing code remains untouched), using interfaces and abstract classes liberally.</li>
+                    <li>Aided in the design and implementation of the UML class diagram with separate presentation, business logic and persistence layers.</li>
+                    <li>Stored products, suppliers and clients in JSON and sales history in CSV, with startup file validation.</li>
+                    <li>Extended the design with inheritance and polymorphism for new product types, customer tiers and VAT rules.</li>
                 </ul>
             ''',
             "tags": ["Java", "JSON", "UML", "Layered Architecture"],
@@ -696,55 +702,31 @@ with projects_tab:
         },
         {
             "title": "Retrieval-Augmented Generation - LSDatasheet Chat",
-            "description": "A local, multilingual PDF question-answering application that retrieves relevant passages from technical documents and generates answers with page-specific source references.",
+            "description": "A local app that answers questions about PDF datasheets in English, Spanish or Catalan, citing the document and page behind each answer.",
             "details": '''
-               <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> Python, Streamlit, Ollama, ChromaDB, PyPDF, PyMuPDF, Tesseract OCR, bge-m3 embeddings, BM25, Sentence Transformers.</p>
-
-               <p>LSDatasheet Chat is a locally run application for asking questions about uploaded PDF datasheets and technical documents. It extracts and cleans page text, uses OCR when scanned pages do not contain enough selectable text, and splits the content into overlapping, sentence-aware chunks. ChromaDB stores the searchable vector index, while Ollama runs the embedding and language models locally.</p>
-
-               <p>Users can chat about indexed documents in English, Spanish, or Catalan, review PDF and page references alongside answers, and request a document summary in their selected language. The interface supports multiple conversation sessions, configurable answer styles and generation parameters, plus optional hybrid retrieval and cross-encoder re-ranking.</p>
-
-               <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Key Implementation Phases:</span></p>
-               <ul class="fancy-list">
-                   <li>PDF processing: Extract and clean text from document pages, use OCR as a fallback for scanned pages, and create overlapping chunks that respect sentence boundaries.</li>
-                   <li>Indexing and retrieval: Generate embeddings with the local bge-m3 model, persist document vectors in ChromaDB, and optionally combine semantic search with BM25 or re-rank candidate passages.</li>
-                   <li>Chat and evaluation: Generate locally hosted model responses grounded in retrieved passages, present document and page citations, and provide benchmark data and reports for evaluating retrieval and answer quality.</li>
-               </ul>
-
-               <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technical Highlights &amp; Engineering Challenges:</span></p>
-               <ul class="fancy-list">
-                    <li>Handling different PDF formats: Combines selectable-text extraction with OCR fallback for scanned pages, then prepares cleaned, page-aware chunks for indexing.</li>
-                    <li>Grounded answers and traceability: Retrieves relevant document passages for generation and includes the source PDF name and page number so users can verify answers against the original material.</li>
-                    <li>Flexible local retrieval: Keeps document embeddings and language generation on local tools, with optional BM25 hybrid search and cross-encoder re-ranking to compare retrieval configurations.</li>
-               </ul>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> Python, Streamlit, Ollama, ChromaDB, PyPDF, PyMuPDF, Tesseract OCR, bge-m3, BM25, Sentence Transformers.</p>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>What I did:</span></p>
+                <ul class="fancy-list">
+                    <li>Built the PDF pipeline: text extraction, OCR fallback for scanned pages and sentence-aware chunking.</li>
+                    <li>Helped set up local retrieval with ChromaDB, with optional BM25 hybrid search and cross-encoder re-ranking.</li>
+                    <li>Generated answers with locally run models and provided benchmarks to evaluate retrieval and answer quality.</li>
+                </ul>
             ''',
             "tags": ["Python", "Streamlit", "RAG", "Ollama", "ChromaDB"],
             "link": "https://github.com/Dmeymen/datasheet-rag-chat"
         },
         {
             "title": "Machine Learning - UraniaEr@vna - Galaxy Morphology Classification System",
-            "description": "Development of a machine learning system for classifying galaxy morphologies.",
+            "description": "A pipeline that classifies galaxies into six morphological types from FITS images and predicts their redshift, deployed as a Streamlit app.",
             "details": '''
-               <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> Autoencoder, Convolutional Neural Networks (CNNs), K-Means Clustering, Gradient Boosting Classifier, FITS Files, StandardScaler, Streamlit, TensorFlow, scikit-learn, Astropy, Early Stopping, Multi-Input Neural Networks, Redshift Prediction.</p>
-
-               <p>This project implements an automated galaxy classification pipeline that processes astronomical FITS images and metadata to predict both morphological type and redshift. The system employs an unsupervised convolutional autoencoder to compress 64x64 galaxy images into 128-dimensional visual fingerprints, which are then combined with CAS morphological parameters, Sérsic index, and bulge-to-total ratio to create a 133-dimensional feature vector.</p>
-
-               <p>K-Means clustering generates pseudo-labels for six galaxy types (Elliptical, Spiral, Barred Spiral, Lenticular, Edge-On, Irregular), which a Gradient Boosting Classifier learns to reproduce with 0.95 accuracy. A separate multi-input CNN simultaneously predicts redshift values using both image data and Sérsic index. The complete pipeline is deployed as an interactive Streamlit web application allowing users to upload FITS files, visualize galaxies with adjustable colormaps and stretches, and download professional-formatted PDF reports.</p>
-
-               <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Key Implementation Phases:</span></p>
-               <ul class="fancy-list">
-                   <li>Data acquisition and preprocessing: Downloaded the COSMOS dataset with 100,000 FITS files and implemented a loader to read images, apply background subtraction and log scaling, resize to 64x64, and extract CAS parameters, Sérsic index, and BTT values from catalog metadata.</li>
-                   <li>Model development and training: Built an autoencoder for 128-dimensional feature extraction, ran K-Means clustering on combined feature vectors, applied rule-based label mapping using BTT and Sérsic thresholds, trained a Gradient Boosting Classifier achieving 0.95 accuracy, and developed a multi-input CNN for redshift prediction.</li>
-                   <li>Evaluation and analysis: Assessed classifier performance through confusion matrices and confidence histograms, evaluated redshift CNN with MAE of 1.459 and negative R² of -0.645, visualized feature space separation via PCA, and verified cluster averages matched known astronomical properties.</li>
-                   <li>Application deployment and integration: Built a Streamlit web interface with four interactive tabs, implemented backend model loading and real-time visualization with adjustable colormaps, generated downloadable PDF reports with professional branding, and added error handling for robust user experience.</li>
-               </ul>
-
-               <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technical Highlights &amp; Engineering Challenges:</span></p>
-               <ul class="fancy-list">
-                    <li>Unsupervised classification without ground truth labels: The COSMOS dataset lacks morphological labels, requiring an innovative pipeline combining autoencoder feature extraction, K-Means clustering for pseudo-labels, and heuristic rule-based mapping using BTT and Sérsic index, achieving 0.95 classifier accuracy despite no manually labeled data, though this reflects agreement with K-Means rather than true astronomical truth.</li>
-                    <li>Multi-modal feature integration for galaxy characterization: Heterogeneous data types including visual pixels, CAS parameters, Sérsic index, and BTT were combined into a 133-dimensional vector using StandardScaler to harmonize different numerical ranges, with PCA visualization confirming clear separation between morphological types in feature space.</li>
-                    <li>Computational constraints and training optimization: Processing thousands of FITS files on Google Colab required binary serialization to save preprocessed data and avoid repeated I/O operations, while a simplified 1,000-sample backend enabled rapid debugging, yet the redshift CNN still performed poorly due to the difficulty of photometric redshift estimation from low-resolution single-band images.</li>
-               </ul>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Core Technologies:</span> Python, TensorFlow, scikit-learn, Astropy, convolutional autoencoder, K-Means, Gradient Boosting, CNNs, Streamlit.</p>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>What I did:</span></p>
+                <ul class="fancy-list">
+                    <li>Compressed 64x64 galaxy images with an autoencoder and combined them with CAS, Sérsic index and bulge-to-total features.</li>
+                    <li>Created pseudo-labels with K-Means and rules, since the COSMOS data has no morphology labels. The classifier reproduces them with 0.95 accuracy (agreement with K-Means, not verified astronomical truth).</li>
+                    <li>Built the web app with FITS upload, adjustable visualisation and PDF reports.</li>
+                </ul>
+                <p><span class="accent-highlight" style='font-weight:700; color: var(--color-primary);'>Limitation and lesson:</span> the redshift CNN performed poorly (MAE 1.459, R² -0.645), showing how hard it is to estimate photometric redshift from low-resolution, single-band images.</p>
             ''',
             "tags": ["Python", "Machine Learning", "Clustering", "Tensorflow", "Autoencoders", "UI"],
             "link": "https://github.com/pooprism12/uroniaerovna"
@@ -773,3 +755,27 @@ with projects_tab:
         st.markdown(card_html, unsafe_allow_html=True)
 
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
+
+with certs_tab:
+    st.markdown('<h2 class="section-title">My <span class="accent-highlight" style="font-weight:700; color: var(--color-primary);">Certificates</span></h2>', unsafe_allow_html=True)
+
+    # (title, details, file) - edit these and put the PDFs in assets/certificates/
+    certificates = [
+        ("English certificate", "Level · Issuer · Year", "assets/certificates/english.pdf"),
+        ("Course name", "Issuer · Year", "assets/certificates/course.pdf"),
+    ]
+
+    for title, info, file in certificates:
+        path = Path(file)
+        with st.container(border=True):
+            st.markdown(f"**{title}**  \n{info}")
+            if path.exists():
+                st.download_button(
+                    "Download certificate",
+                    path.read_bytes(),
+                    file_name=path.name,
+                    mime="application/pdf",
+                    key=file,
+                )
+            else:
+                st.caption(f"File not found: {file}")
