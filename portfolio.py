@@ -720,7 +720,7 @@ with projects_tab:
                </ul>
             ''',
             "tags": ["Python", "Machine Learning", "Clustering", "Tensorflow", "Autoencoders", "UI"],
-            "link": "#"
+            "link": "https://github.com/pooprism12/uroniaerovna"
         }
     ]
 

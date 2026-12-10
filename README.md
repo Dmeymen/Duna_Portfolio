@@ -12,7 +12,7 @@ An elegant, professional portfolio website built with **Streamlit**, featuring a
 
 1. **Clone or navigate to the project directory**:
    ```bash
-   cd web_Nil
+   cd web_Duna
    ```
 
 2. **Install dependencies** (optional, Streamlit should already be installed):
@@ -22,7 +22,7 @@ An elegant, professional portfolio website built with **Streamlit**, featuring a
 
 3. **Run the application**:
    ```bash
-   streamlit run portfolio.py
+   python -m streamlit run portfolio.py
    ```
 
 
