@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duna Meya | Portfolio</title>
+  <meta name="description" content="Portfolio of Duna Meya, AI &amp; Data Science engineering student in Barcelona.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <!-- SOCIAL LINKS -->
+  <nav class="social-links" aria-label="Social links">
+    <a class="social-icon-btn" href="https://github.com/Dmeymen" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/github-logo.svg" alt="GitHub"></a>
+    <a class="social-icon-btn" href="https://www.linkedin.com/in/dunameyamendoza" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/linkedin-logo.svg" alt="LinkedIn"></a>
+    <a class="social-icon-btn" href="https://x.com/Cynmeya_27" target="_blank" rel="noopener" aria-label="X"><img src="assets/x-logo.svg" alt="X"></a>
+    <a class="social-icon-btn" href="mailto:dmeyamendoza@gmail.com" target="_blank" rel="noopener" aria-label="Email"><img src="assets/gmail-logo.svg" alt="Email"></a>
+  </nav>
+
+  <!-- TABS (pure CSS: the radio buttons decide which panel is visible) -->
+  <input class="tab-radio" type="radio" name="tabs" id="tab-about" checked>
+  <input class="tab-radio" type="radio" name="tabs" id="tab-projects">
+  <input class="tab-radio" type="radio" name="tabs" id="tab-certs">
+  <div class="tab-list" role="tablist">
+    <label for="tab-about">About / Skills</label>
+    <label for="tab-projects">Projects</label>
+    <label for="tab-certs">Certificates</label>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="panel" id="panel-about">
+    <h2 class="section-title">Hi, I'm <span class="accent-highlight">Duna!</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><span class="accent-highlight">Curious</span> by nature.
+           <span class="accent-highlight">Trained</span> in science.
+           <span class="accent-highlight">Inspired</span> by art.</p>
+        <p>Hi Everyone! I'm Duna Meya from Barcelona.<br>
+           I'm a junior engineer pursuing a bachelor's degree in AI &amp; Data Science engineering at LaSalle Campus University Ramon Llull.<br>
+           I'm curious about technological innovation, and I enjoy exploring the intersection of science, art, and technology.<br>
+           My passion lies in creating solutions that are not only functional but also new and efficient.</p>
+        <img class="scene" src="assets/duna-trees.gif" alt="Pixel art of trees swaying in front of a city at dusk">
+        <a class="btn" href="assets/CV_Duna.pdf" download>Download my CV</a>
+      </div>
+      <div>
+        <div class="profile-photo"><img src="assets/profile.jpg" alt="Photo of Duna"></div>
+        <div class="info-box">
+          <p>Additional information:</p>
+          <p>🍪 <strong>Location</strong>: Barcelona, Spain</p>
+          <p>🍰 <strong>Education</strong>: Bachelor's degree in AI &amp; Data Science engineering at LaSalle Campus University Ramon Llull</p>
+          <p>🧋 <strong>Interest</strong>: Sketching, Travelling, Graphic Design, Space</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">Professional <span class="accent-highlight">Skills</span></h2>
+    <div class="skills-row">
+      <div class="icon-grid"><div class="icon-box"><img src="assets/c.svg" alt="C"></div><div class="icon-box"><img src="assets/java.svg" alt="Java"></div><div class="icon-box"><img src="assets/mysql-icon.svg" alt="MySQL"></div><div class="icon-box"><img src="assets/python.svg" alt="Python"></div></div>
+      <img class="frog" src="assets/frog-transparent-cropped.gif" alt="Animated pixel frog">
+    </div>
+
+    <h2 class="section-title"><span class="accent-highlight">Tools</span> I Use</h2>
+    <div class="icon-grid"><div class="icon-box"><img src="assets/intellij-idea.svg" alt="IntelliJ IDEA"></div><div class="icon-box"><img src="assets/clion.svg" alt="CLion"></div><div class="icon-box"><img src="assets/datagrip.svg" alt="DataGrip"></div><div class="icon-box"><img src="assets/webstorm.svg" alt="WebStorm"></div><div class="icon-box"><img src="assets/pycharm.svg" alt="PyCharm"></div><div class="icon-box"><img src="assets/visual-studio-code.svg" alt="VS Code"></div></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="panel" id="panel-projects">
+    <h2 class="section-title">Featured Projects</h2>
+
+      <details class="project-card">
+        <summary>Operating Systems - The Cytadel</summary>
+        <div class="project-details">
+          <p>A distributed application in C where independent nodes communicate, trade and negotiate without a central server. Each node routes messages and files to others over multiple hops.</p>
+          <p><span class="accent-highlight">Core Technologies:</span> C, POSIX Threads, TCP/IP Sockets, Binary I/O, IPC, Makefile, MD5 verification.</p>
+          <p><span class="accent-highlight">What I did:</span></p>
+          <ul class="fancy-list">
+          <li>Built the Maester main process and its command terminal, using only low-level read() and write() calls (no printf or scanf).</li>
+          <li>Implemented multi-hop routing and a custom file transfer protocol with checksum and MD5 integrity checks.</li>
+          <li>Coordinated concurrent Envoy subprocesses and handled timeouts, disconnects, CTRL+C and memory cleanup.</li>
+          </ul>
+          <div class="tags"><span class="tag">C</span><span class="tag">POSIX Threads</span><span class="tag">IPC</span></div>
+          <a class="btn" href="https://github.com/Dmeymen/TheCytadel" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </details>
+
+      <details class="project-card">
+        <summary>Object-Oriented Programming - Nude Eye Project</summary>
+        <div class="project-details">
+          <p>A console-based eyewear marketplace in Java where users register, search products, manage a cart and check out. It follows a layered architecture designed to be extended.</p>
+          <p><span class="accent-highlight">Core Technologies:</span> Java, JSON, CSV, UML class diagrams, JavaDoc, GRASP principles.</p>
+          <p><span class="accent-highlight">What I did:</span></p>
+          <ul class="fancy-list">
+          <li>Designed the UML class diagram and implemented it with separate presentation, business logic and persistence layers.</li>
+          <li>Stored products, suppliers and clients in JSON and sales history in CSV, with startup file validation.</li>
+          <li>Extended the design with inheritance and polymorphism for new product types, customer tiers and VAT rules.</li>
+          </ul>
+          <div class="tags"><span class="tag">Java</span><span class="tag">JSON</span><span class="tag">UML</span><span class="tag">Layered Architecture</span></div>
+          <a class="btn" href="https://github.com/Dmeymen/Nude_Eye_Project" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </details>
+
+      <details class="project-card">
+        <summary>Retrieval-Augmented Generation - LSDatasheet Chat</summary>
+        <div class="project-details">
+          <p>A local app that answers questions about PDF datasheets in English, Spanish or Catalan, citing the document and page behind each answer.</p>
+          <p><span class="accent-highlight">Core Technologies:</span> Python, Streamlit, Ollama, ChromaDB, PyPDF, PyMuPDF, Tesseract OCR, bge-m3, BM25, Sentence Transformers.</p>
+          <p><span class="accent-highlight">What I did:</span></p>
+          <ul class="fancy-list">
+          <li>Built the PDF pipeline: text extraction, OCR fallback for scanned pages and sentence-aware chunking.</li>
+          <li>Set up local retrieval with ChromaDB, with optional BM25 hybrid search and cross-encoder re-ranking.</li>
+          <li>Generated answers with locally run models and provided benchmarks to evaluate retrieval and answer quality.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">ChromaDB</span></div>
+          <a class="btn" href="https://github.com/Dmeymen/datasheet-rag-chat" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </details>
+
+      <details class="project-card">
+        <summary>Machine Learning - UraniaEr@vna - Galaxy Morphology Classification System</summary>
+        <div class="project-details">
+          <p>A pipeline that classifies galaxies into six morphological types from FITS images and predicts their redshift, deployed as a Streamlit app.</p>
+          <p><span class="accent-highlight">Core Technologies:</span> Python, TensorFlow, scikit-learn, Astropy, convolutional autoencoder, K-Means, Gradient Boosting, CNNs, Streamlit.</p>
+          <p><span class="accent-highlight">What I did:</span></p>
+          <ul class="fancy-list">
+          <li>Compressed 64x64 galaxy images with an autoencoder and combined them with CAS, Sérsic index and bulge-to-total features.</li>
+          <li>Created pseudo-labels with K-Means and rules, since the COSMOS data has no morphology labels. The classifier reproduces them with 0.95 accuracy (agreement with K-Means, not verified astronomical truth).</li>
+          <li>Built the web app with FITS upload, adjustable visualisation and PDF reports.</li>
+          </ul>
+          <p><span class="accent-highlight">Limitation and lesson:</span> the redshift CNN performed poorly (MAE 1.459, R² -0.645), showing how hard it is to estimate photometric redshift from low-resolution, single-band images.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Clustering</span><span class="tag">Tensorflow</span><span class="tag">Autoencoders</span><span class="tag">UI</span></div>
+          <a class="btn" href="https://github.com/pooprism12/uroniaerovna" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </details>
+
+  </section>
+
+  <!-- CERTIFICATES: edit the entries below -->
+  <section class="panel" id="panel-certs">
+    <h2 class="section-title">My <span class="accent-highlight">Certificates</span></h2>
+
+    <div class="cert">
+      <p><strong>Cambridge C2 Proficiency</strong><br>Grade: GRADE · Year: YEAR · Verification available on request</p>
+      <!-- Optional: link a redacted copy (no signature, code or ID numbers) -->
+      <a class="btn" href="assets/certificates/cambridge-c2-redacted.pdf" target="_blank" rel="noopener">View certificate</a>
+    </div>
+
+    <div class="cert">
+      <p><strong>Course name</strong><br>Issuer · Year</p>
+      <a class="btn" href="assets/certificates/course.pdf" target="_blank" rel="noopener">View certificate</a>
+    </div>
+  </section>
+
+  <footer>© Duna Meya</footer>
+</main>
+</body>
+</html>

@@ -759,23 +759,15 @@ with projects_tab:
 with certs_tab:
     st.markdown('<h2 class="section-title">My <span class="accent-highlight" style="font-weight:700; color: var(--color-primary);">Certificates</span></h2>', unsafe_allow_html=True)
 
-    # (title, details, file) - edit these and put the PDFs in assets/certificates/
+    # (title, details, explanation) -
     certificates = [
-        ("English certificate", "Level · Issuer · Year", "assets/certificates/english.pdf"),
-        ("Course name", "Issuer · Year", "assets/certificates/course.pdf"),
+        ("English certificate", "C2 level (proficient) · Score: 220· Cambridge · 2023", "Proficient English speaker with a score of 220. Certificate can be sent to employers or universities as proof of English proficiency."),
+        ("AIProHealth Summer School 2025", "eit Health and Co-founded by the European Union · 2025", "Course on the innovation of AI in healthcare, covering topics such as AI applications in medical imaging, drug discovery, and personalized medicine. Certificate can be sent to employers or universities as proof of participation."),
+        ("GNSS Academy Space Week","GNSS Academy · 2025","Week long course about the basics of GNSS and its applications. Certificate of participation in the GNSS Academy Space Week event."),
+        ("Coursera Space Safety","Technical University of Munich · 2026","Course about the current challenges in space safety, space debris mitigation, and the creation of space-based services. Certificate of completion for the Space Safety course on Coursera."),
     ]
 
-    for title, info, file in certificates:
-        path = Path(file)
+    for title, info, explanation in certificates:
         with st.container(border=True):
             st.markdown(f"**{title}**  \n{info}")
-            if path.exists():
-                st.download_button(
-                    "Download certificate",
-                    path.read_bytes(),
-                    file_name=path.name,
-                    mime="application/pdf",
-                    key=file,
-                )
-            else:
-                st.caption(f"File not found: {file}")
+            st.caption(explanation)
