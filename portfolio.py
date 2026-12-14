@@ -763,11 +763,13 @@ with certs_tab:
     certificates = [
         ("English certificate", "C2 level (proficient) · Score: 220· Cambridge · 2023", "Proficient English speaker with a score of 220. Certificate can be sent to employers or universities as proof of English proficiency."),
         ("AIProHealth Summer School 2025", "eit Health and Co-founded by the European Union · 2025", "Course on the innovation of AI in healthcare, covering topics such as AI applications in medical imaging, drug discovery, and personalized medicine. Certificate can be sent to employers or universities as proof of participation."),
-        ("GNSS Academy Space Week","GNSS Academy · 2025","Week long course about the basics of GNSS and its applications. Certificate of participation in the GNSS Academy Space Week event."),
-        ("Coursera Space Safety","Technical University of Munich · 2026","Course about the current challenges in space safety, space debris mitigation, and the creation of space-based services. Certificate of completion for the Space Safety course on Coursera."),
+        ("GNSS Academy Space Week","GNSS Academy · 2025","Week long course about the basics of GNSS and its applications. Certificate of participation in the GNSS Academy Space Week event can be sent to employers or universities as proof of completion."),
+        ("Coursera Space Safety","Technical University of Munich · 2026","Course about the current challenges in space safety, space debris mitigation, and the creation of space-based services. Certificate of completion for the Space Safety course on Coursera can be sent to employers or universities as proof of completion."),
     ]
 
     for title, info, explanation in certificates:
-        with st.container(border=True):
-            st.markdown(f"**{title}**  \n{info}")
-            st.caption(explanation)
+        st.info(
+            f"**{title}**\n\n"
+            f"*{info}*\n\n"
+            f"{explanation}"
+        )
