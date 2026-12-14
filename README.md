@@ -5,8 +5,7 @@ An elegant, professional portfolio website built with **Streamlit**, featuring a
 ## Quick Start
 
 ### Prerequisites
-- Python 3.7+
-- Streamlit
+- A Python version supported by the Streamlit release installed from `requirements.txt`
 
 ### Installation
 
@@ -15,7 +14,7 @@ An elegant, professional portfolio website built with **Streamlit**, featuring a
    cd web_Duna
    ```
 
-2. **Install dependencies** (optional, Streamlit should already be installed):
+2. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
    ```
