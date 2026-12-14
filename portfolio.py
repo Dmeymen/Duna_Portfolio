@@ -661,7 +661,7 @@ with about_tab:
         ("assets/datagrip.svg", "DataGrip"),
         ("assets/pycharm.svg", "PyCharm"),
         ("assets/visual-studio-code.svg", "VS Code"),
-        ("assets/Zed.svg", "Zed"),
+        ("assets/zed.svg", "Zed"),
     ])
     
 
